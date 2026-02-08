@@ -179,12 +179,6 @@
   }
 }
 @layer utilities {
-  .mb-0 {
-    margin-bottom: calc(var(--spacing) * 0);
-  }
-  .mb-0\.5 {
-    margin-bottom: calc(var(--spacing) * 0.5);
-  }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
   }
@@ -208,15 +202,6 @@
   }
   .h-24 {
     height: calc(var(--spacing) * 24);
-  }
-  .h-113 {
-    height: calc(var(--spacing) * 113);
-  }
-  .h-114 {
-    height: calc(var(--spacing) * 114);
-  }
-  .h-115 {
-    height: calc(var(--spacing) * 115);
   }
   .h-screen {
     height: 100vh;
@@ -324,6 +309,12 @@
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
   }
@@ -339,10 +330,6 @@
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
-  }
-  .font-\[var\(--font-alt\)\] {
-    --tw-font-weight: var(--font-alt);
-    font-weight: var(--font-alt);
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
