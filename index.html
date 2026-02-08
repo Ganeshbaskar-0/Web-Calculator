@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="output.css">
+    <link rel="icon" type="image/png"href="./calc_fav.png">
+    <title>Web Calculator</title>
+</head>
+<body class="font-sans flex  justify-center items-center h-screen
+              bg-amber-200" >
+    <div  class="bg-[#000000] backdrop-blur-xl w-80 h-113 rounded-3xl place-items-center shadow-2xl
+    border-white/20">
+        <input  id="screen" type="text" readonly  class="bg-[#000000] 
+         text-white text-3xl px-4 outline-none text-right border-none w-full h-24 rounded-2xl">
+        <div class="btn-container grid grid-cols-4 gap-3 ">
+            <button onclick="clearAll()" class="bg-[#A5A5A5] h-15 font-bold flex justify-center items-center w-15 p-2 rounded-full
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-100 cursor-pointer">AC</button>
+            <button onclick="toggleSign()" class="bg-[#A5A5A5] h-15  w-15 p-2 rounded-full
+            hover:bg-gray-100 cursor-pointer font-bold
+            active:scale-90 active:translate-y-0.5 active:shadow-inner transition-all duration-100">+/-</button>
+            <button onclick="percentage('%')" class="bg-[#A5A5A5] h-15  w-15 p-2 rounded-full
+            hover:bg-gray-100 cursor-pointer font-bold">%</button>
+            <button onclick="displayToAppend('÷')" class="
+            rounded-full bg-[#FF9F0A] text-white h-15  w-15 p-2
+            hover:bg-orange-500 shadow-2xl cursor-pointer
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            ">÷</button>
+            <button onclick="displayToAppend('7')" class="bg-[#333333]
+            font-bold text-white h-15  w-15 p-2 rounded-full
+            hover:bg-gray-600 cursor-pointer
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100 ">7</button>
+            <button onclick="displayToAppend('8')" class="bg-[#333333]
+            font-bold text-white h-15  w-15 p-2 rounded-full
+            hover:bg-gray-600 cursor-pointer
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100">8</button>
+            <button onclick="displayToAppend('9')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">9</button>
+            <button onclick="displayToAppend('*')" class="
+            rounded-full
+            font-bold bg-[#FF9F0A] text-white h-15  w-15 p-2
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-orange-500  cursor-pointer
+            ">x</button>
+            <button onclick="displayToAppend('4')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">4</button>
+            <button onclick="displayToAppend('5')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">5</button>
+            <button onclick="displayToAppend('6')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">6</button>
+            <button onclick="displayToAppend('-')" class="
+            rounded-full bg-[#FF9F0A] text-white h-15  w-15 p-2
+            hover:bg-orange-500 shadow-2xl cursor-pointer
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            ">-</button>
+            <button onclick="displayToAppend('1')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            hover:bg-gray-600 cursor-pointer
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100">1</button>
+            <button onclick="displayToAppend('2')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">2</button>
+            <button onclick="displayToAppend('3')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">3</button>
+            <button onclick="displayToAppend('+')" class="
+            rounded-full bg-[#FF9F0A] text-white h-15  w-15 p-2
+            hover:bg-orange-500 font-bold cursor-pointer
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            ">+</button>
+            <button onclick="displayToAppend('0')" class="bg-[#333333] text-white h-15  w-15 rounded-full p-2 flex justify-center items-center
+            hover:bg-gray-600 cursor-pointer 
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100 font-bold">0</button>
+            <button onclick="displayToAppend('.')" class="bg-[#333333] text-white h-15  w-15 p-2 rounded-full
+            font-bold
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            hover:bg-gray-600 cursor-pointer">.</button>
+            <button onclick="calculate()" class="
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            rounded-full bg-[#333333] text-white h-15  w-15 p-2
+            hover:bg-gray-600 shadow-2xl cursor-pointer font-bold
+            ">=</button>
+            <button onclick="backSpace('')" class="
+            active:scale-90 active:shadow-inner active:translate-y-0.5 transition-all duration-100
+            rounded-full bg-[#FF9F0A] text-white h-15  w-15 p-2
+            hover:bg-orange-500 shadow-2xl cursor-pointer font-bold
+            ">⌫</button>
+        </div>
+
+    </div>
+
+
+    <script src="main.js"></script>
+</body>
+</html>
